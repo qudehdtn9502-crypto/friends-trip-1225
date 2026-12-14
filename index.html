@@ -232,7 +232,7 @@ h1{margin:4px 0 8px;font-size:clamp(28px,7vw,40px);line-height:1.15;letter-spaci
 <script>
 var PEOPLE = ["차쏭","동언","영재","인배"];
 /* 준비물·간식/주류 공유 저장소 — 링크 가진 사람 누구나 같이 수정 */
-var ENDPOINT = "https://api.restful-api.dev/objects/ff808181a2289a8e01a273e5424c4ff7";
+var ENDPOINT = "https://mantledb.sh/v2/friends-trip-1225-k4q9/trip";
 
 var MEALS = [
   {when:"금요일 저녁", sub:"도착해서 첫 끼", dishes:[
@@ -365,10 +365,9 @@ function doSave(){
   setStatus("saving","저장 중…");
   var snapshot = JSON.stringify(dataFrom(items));
   fetchWithTimeout(ENDPOINT,{
-    method:"PUT",
+    method:"POST",
     headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({name:"friends-trip-1225", data:JSON.parse(snapshot)}),
-    keepalive:true
+    body:JSON.stringify({name:"friends-trip-1225", data:JSON.parse(snapshot)})
   }).then(function(res){
     if(!res.ok) throw new Error("HTTP "+res.status);
     saving = false; loaded = true; loadErrorToasted = false;
@@ -680,7 +679,7 @@ document.getElementById("retryBtn").addEventListener("click",function(){
 renderAll();
 setStatus("loading","불러오는 중…");
 fetchRemote();
-setInterval(function(){ if(!document.hidden) fetchRemote(); }, 15000);
+setInterval(function(){ if(!document.hidden) fetchRemote(); }, 60000);
 document.addEventListener("visibilitychange",function(){
   if(document.hidden){
     if(dirty){ clearTimeout(saveTimer); doSave(); }
