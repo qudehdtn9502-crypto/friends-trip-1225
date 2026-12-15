@@ -152,12 +152,13 @@ h1{margin:4px 0 8px;font-size:clamp(28px,7vw,40px);line-height:1.15;letter-spaci
 .pm-cnt{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--sub);white-space:nowrap}
 .pm-cnt b{font-size:12.5px;color:var(--green)}
 .pm-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
-.pm-row{display:flex;align-items:center;gap:6px;min-height:23px;min-width:0}
-.pm-chk{flex:none;width:19px;height:19px;border-radius:50%;border:1.6px solid var(--line);background:none;
+.pm-row{display:flex;align-items:flex-start;gap:7px;min-height:23px;min-width:0}
+.pm-chk{flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;border:1.6px solid var(--line);background:none;
   display:grid;place-items:center;font-size:11px;font-weight:900;color:transparent;padding:0}
 .pm-row.done .pm-chk{background:var(--green);border-color:var(--green);color:#fff}
 @media (prefers-color-scheme:dark){.pm-row.done .pm-chk{color:#0f1a14}}
-.pm-txt{flex:1;min-width:0;font-size:12.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-txt{flex:1;min-width:0;font-size:12.5px;font-weight:650;line-height:1.4;word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pm-row.done .pm-txt{text-decoration:line-through;color:var(--sub)}
 .pm-txt i{font-style:normal;font-size:11.5px;font-weight:600;color:var(--sub)}
 .pm-empty{font-size:12px;color:var(--sub);font-weight:600;padding:2px 2px 4px;line-height:1.45}
@@ -697,6 +698,8 @@ document.getElementById("tabPrep").addEventListener("click",function(){showTab("
 ["pmGrid","pmUnassigned"].forEach(function(id){
   document.getElementById(id).addEventListener("click",function(e){
     var chk=e.target.closest("[data-check]");
+    var row=e.target.closest(".pm-row");
+    if(!chk && row) chk=row.querySelector("[data-check]");   /* 이름을 눌러도 체크 */
     if(chk){
       var it=items.find(function(i){return i.id===chk.dataset.check;});
       if(it){ it.done=!it.done; scheduleSave(); renderPrep(); }
