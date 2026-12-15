@@ -136,6 +136,41 @@ h1{margin:4px 0 8px;font-size:clamp(28px,7vw,40px);line-height:1.15;letter-spaci
 .settle-unset{margin-top:9px;font-size:12.5px;color:var(--sub);font-weight:650}
 .empty{text-align:center;color:var(--sub);padding:36px 10px;font-size:15px;line-height:1.6}
 
+/* prep summary */
+.prep-hero{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
+.prep-hero-txt{min-width:0}
+.prep-hero-txt b{display:block;font-size:17px;letter-spacing:-.01em}
+.prep-hero-txt span{display:block;margin-top:2px;font-size:12.5px;color:var(--sub);font-weight:700}
+.edit-cta{flex:none;min-height:46px;padding:0 16px;border:0;border-radius:12px;
+  background:var(--green);color:#fff;font-size:15px;font-weight:800;box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.edit-cta{color:#0f1a14}}
+.edit-cta.wide{display:block;width:100%;margin-top:14px}
+.pm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pm{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 11px 9px;box-shadow:var(--shadow)}
+.pm-head{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.pm-name{font-size:12.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--sub);white-space:nowrap}
+.pm-cnt{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--sub);white-space:nowrap}
+.pm-cnt b{font-size:12.5px;color:var(--green)}
+.pm-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.pm-row{display:flex;align-items:center;gap:6px;min-height:23px;min-width:0}
+.pm-chk{flex:none;width:19px;height:19px;border-radius:50%;border:1.6px solid var(--line);background:none;
+  display:grid;place-items:center;font-size:11px;font-weight:900;color:transparent;padding:0}
+.pm-row.done .pm-chk{background:var(--green);border-color:var(--green);color:#fff}
+@media (prefers-color-scheme:dark){.pm-row.done .pm-chk{color:#0f1a14}}
+.pm-txt{flex:1;min-width:0;font-size:12.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-row.done .pm-txt{text-decoration:line-through;color:var(--sub)}
+.pm-txt i{font-style:normal;font-size:11.5px;font-weight:600;color:var(--sub)}
+.pm-empty{font-size:12px;color:var(--sub);font-weight:600;padding:2px 2px 4px;line-height:1.45}
+.pm-unset{margin-top:10px;background:var(--amber-soft);border:1px solid transparent;border-radius:16px;padding:11px}
+.pm-unset .pm-name{background:rgba(185,122,18,.18);color:var(--amber)}
+.pm-unset .pm-cnt{color:var(--amber)}
+.goto-edit{display:block;width:100%;min-height:38px;margin-top:9px;border:1px solid rgba(185,122,18,.45);border-radius:10px;
+  background:none;color:var(--amber);font-size:13px;font-weight:800}
+.back-btn{display:block;width:100%;min-height:46px;margin-top:20px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--ink);font-size:14.5px;font-weight:800}
+.prep-edit-title{margin:14px 2px 0;font-size:20px;letter-spacing:-.01em}
+.prep-edit-sub{margin:6px 2px 0;color:var(--sub);font-size:13px;line-height:1.5}
+
 .addform{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .addform h3{margin:0 0 12px;font-size:16px}
 .addform .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -161,7 +196,7 @@ h1{margin:4px 0 8px;font-size:clamp(28px,7vw,40px);line-height:1.15;letter-spaci
   <header>
     <div class="date-line">12월 25일 – 27일</div>
     <h1>친구들 여행<br>메뉴 · 준비물</h1>
-    <p class="lede">금 저녁 낙곱새부터 일 아침 곰탕까지. 메뉴를 눌러 재료를 준비물에 담고, 준비물 탭과 메뉴 맨 아래 간식/주류에서 누가 가져올지 정해요.</p>
+    <p class="lede">금 저녁 낙곱새부터 일 아침 곰탕까지. 메뉴를 눌러 재료를 준비물에 담고, 준비물 탭에서는 사람별로 한눈에 봐요. 담당자·양·금액은 ‘준비물 수정하기’에서 정해요.</p>
     <div class="members">
       <span class="member m0">차쏭</span><span class="member m1">동언</span>
       <span class="member m2">영재</span><span class="member m3">인배</span>
@@ -203,27 +238,51 @@ h1{margin:4px 0 8px;font-size:clamp(28px,7vw,40px);line-height:1.15;letter-spaci
   </main>
 
   <main id="viewPrep" hidden>
-    <div class="summary">
-      <div class="stat"><b id="stTotal">0</b><span>전체 준비물</span></div>
-      <div class="stat"><b id="stDone">0</b><span>준비 완료</span></div>
-      <div class="stat"><b id="stUnset">0</b><span>담당자 미정</span></div>
-    </div>
-    <div class="settle" id="settle"></div>
-    <div class="filters" id="filters"></div>
-    <div class="prep-list" id="prepList"></div>
-
-    <form class="addform" id="addForm">
-      <h3>준비물 직접 추가</h3>
-      <div class="row">
-        <input id="newName" placeholder="준비물 이름 (예: 김치)" autocomplete="off">
-        <input id="newQty" placeholder="양/개수" autocomplete="off">
-        <select id="newWho"></select>
+    <!-- ① 준비물 요약 (기본 화면) -->
+    <div id="prepSummary">
+      <div class="prep-hero">
+        <div class="prep-hero-txt"><b>사람별 준비물</b><span id="prepHeroSub">불러오는 중…</span></div>
+        <button class="edit-cta" id="editPrepBtn" type="button">✏️ 준비물 수정하기</button>
       </div>
-      <button class="submit" type="submit">준비물에 추가</button>
-    </form>
 
-    <p class="note">링크 가진 사람 누구나 같이 수정할 수 있어요. 담당자 선택, 양·금액 수정, 준비 완료 체크를 고치면 바로 저장되고, 다른 사람이 고친 내용도 잠시 뒤 이 화면에 보여요.</p>
-    <button class="reset" id="resetBtn" type="button">처음 목록으로 되돌리기</button>
+      <div class="pm-grid" id="pmGrid"></div>
+      <div id="pmUnassigned"></div>
+
+      <div class="settle" id="settle"></div>
+
+      <button class="edit-cta wide" id="editPrepBtn2" type="button">✏️ 준비물 수정하기</button>
+      <p class="note">카드의 동그라미를 누르면 준비 완료로 체크돼요. 담당자·양·금액을 바꾸거나 새 항목을 넣을 때는 ‘준비물 수정하기’를 눌러 주세요.</p>
+    </div>
+
+    <!-- ② 준비물 수정 (별도 화면) -->
+    <div id="prepEdit" hidden>
+      <button class="back-btn" id="backToSummary" type="button">← 요약으로 돌아가기</button>
+      <h2 class="prep-edit-title">준비물 수정</h2>
+      <p class="prep-edit-sub">새 항목 추가, 담당자·양·금액 바꾸기, 삭제는 여기서 해요. 고치면 바로 저장돼요.</p>
+
+      <div class="summary">
+        <div class="stat"><b id="stTotal">0</b><span>전체 준비물</span></div>
+        <div class="stat"><b id="stDone">0</b><span>준비 완료</span></div>
+        <div class="stat"><b id="stUnset">0</b><span>담당자 미정</span></div>
+      </div>
+      <div class="filters" id="filters"></div>
+      <div class="prep-list" id="prepList"></div>
+
+      <form class="addform" id="addForm">
+        <h3>준비물 직접 추가</h3>
+        <div class="row">
+          <input id="newName" placeholder="준비물 이름 (예: 김치)" autocomplete="off">
+          <input id="newQty" placeholder="양/개수" autocomplete="off">
+          <select id="newWho"></select>
+        </div>
+        <button class="submit" type="submit">준비물에 추가</button>
+      </form>
+
+      <p class="note">링크 가진 사람 누구나 같이 수정할 수 있어요. 담당자 선택, 양·금액 수정, 준비 완료 체크를 고치면 바로 저장되고, 다른 사람이 고친 내용도 잠시 뒤 이 화면에 보여요.</p>
+      <button class="reset" id="resetBtn" type="button">처음 목록으로 되돌리기</button>
+
+      <button class="back-btn" id="backToSummary2" type="button">← 요약으로 돌아가기</button>
+    </div>
   </main>
 
 </div>
@@ -563,19 +622,83 @@ function renderList(cat){
       +'</div>';
   }).join("");
 }
-function renderPrep(){ renderSettle(); renderList("prep"); renderList("snack"); }
+/* ---------- 준비물 요약 카드 ---------- */
+function pmRows(list, emptyMsg){
+  if(!list.length) return emptyMsg ? '<div class="pm-empty">'+esc(emptyMsg)+'</div>' : "";
+  return '<ul class="pm-list">'+list.map(function(it){
+    return '<li class="pm-row'+(it.done?" done":"")+'">'
+      +'<button class="pm-chk" type="button" data-check="'+it.id+'" aria-label="'+esc(it.name)+' 준비 완료 체크">✓</button>'
+      +'<span class="pm-txt">'+esc(it.name)+(it.qty?' <i>'+esc(it.qty)+'</i>':"")+'</span></li>';
+  }).join("")+'</ul>';
+}
+function renderPrepSummary(){
+  var mine = items.filter(function(i){return i.cat==="prep";});
+  var done = mine.filter(function(i){return i.done;}).length;
+  var unset = mine.filter(function(i){return !i.who;}).length;
+  document.getElementById("prepHeroSub").textContent =
+    "전체 "+mine.length+"개 · 완료 "+done+"개 · 미정 "+unset+"개";
+
+  document.getElementById("pmGrid").innerHTML = PEOPLE.map(function(p,i){
+    var list = mine.filter(function(it){return it.who===p;});
+    var d = list.filter(function(it){return it.done;}).length;
+    return '<section class="pm">'
+      +'<div class="pm-head"><span class="pm-name m'+i+'">'+p+'</span>'
+      +'<span class="pm-cnt"><b>'+d+'</b>/'+list.length+'</span></div>'
+      +pmRows(list, "맡은 준비물이 없어요")+'</section>';
+  }).join("");
+
+  var un = mine.filter(function(it){return !it.who;});
+  document.getElementById("pmUnassigned").innerHTML = un.length
+    ? '<section class="pm-unset"><div class="pm-head"><span class="pm-name">미정</span>'
+      +'<span class="pm-cnt">'+un.length+'개</span></div>'
+      +pmRows(un, "")+'<button class="goto-edit" type="button" data-goto-edit="1">담당자 정하러 가기 →</button></section>'
+    : "";
+}
+function renderPrep(){ renderSettle(); renderPrepSummary(); renderList("prep"); renderList("snack"); }
 function renderAll(){ renderMenu(); renderPrep(); }
 
-/* ---------- 탭 ---------- */
+/* ---------- 탭 · 준비물 화면 전환 ---------- */
+var prepMode = "summary";
+function showPrepMode(m){
+  prepMode = m;
+  document.getElementById("prepSummary").hidden = m!=="summary";
+  document.getElementById("prepEdit").hidden = m!=="edit";
+}
 function showTab(which){
   document.getElementById("viewMenuWrap").hidden = which!=="menu";
   document.getElementById("viewPrep").hidden = which!=="prep";
   document.getElementById("tabMenu").classList.toggle("on",which==="menu");
   document.getElementById("tabPrep").classList.toggle("on",which==="prep");
+  if(which==="prep") showPrepMode("summary");   /* 준비물 탭은 항상 요약부터 */
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function goPrepEdit(){
+  showTab("prep");
+  showPrepMode("edit");
+  renderPrep();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 document.getElementById("tabMenu").addEventListener("click",function(){showTab("menu");});
 document.getElementById("tabPrep").addEventListener("click",function(){showTab("prep");});
+["editPrepBtn","editPrepBtn2"].forEach(function(id){
+  document.getElementById(id).addEventListener("click",goPrepEdit);
+});
+["backToSummary","backToSummary2"].forEach(function(id){
+  document.getElementById(id).addEventListener("click",function(){
+    showTab("prep"); window.scrollTo({top:0,behavior:"smooth"});
+  });
+});
+["pmGrid","pmUnassigned"].forEach(function(id){
+  document.getElementById(id).addEventListener("click",function(e){
+    var chk=e.target.closest("[data-check]");
+    if(chk){
+      var it=items.find(function(i){return i.id===chk.dataset.check;});
+      if(it){ it.done=!it.done; scheduleSave(); renderPrep(); }
+      return;
+    }
+    if(e.target.closest("[data-goto-edit]")) goPrepEdit();
+  });
+});
 
 /* ---------- 이벤트 ---------- */
 document.getElementById("viewMenu").addEventListener("click",function(e){
