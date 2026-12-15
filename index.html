@@ -145,7 +145,7 @@ h1{margin:4px 0 8px;font-size:clamp(28px,7vw,40px);line-height:1.15;letter-spaci
   background:var(--green);color:#fff;font-size:15px;font-weight:800;box-shadow:var(--shadow)}
 @media (prefers-color-scheme:dark){.edit-cta{color:#0f1a14}}
 .edit-cta.wide{display:block;width:100%;margin-top:14px}
-.pm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;align-items:start}
 .pm{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 11px 9px;box-shadow:var(--shadow)}
 .pm-head{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .pm-name{font-size:12.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--sub);white-space:nowrap}
@@ -170,6 +170,12 @@ h1{margin:4px 0 8px;font-size:clamp(28px,7vw,40px);line-height:1.15;letter-spaci
   background:var(--card);color:var(--ink);font-size:14.5px;font-weight:800}
 .prep-edit-title{margin:14px 2px 0;font-size:20px;letter-spacing:-.01em}
 .prep-edit-sub{margin:6px 2px 0;color:var(--sub);font-size:13px;line-height:1.5}
+@media(min-width:640px){
+  .pm{padding:14px 14px 12px}
+  .pm-name{font-size:13.5px}.pm-cnt{font-size:12.5px}.pm-cnt b{font-size:13.5px}
+  .pm-row{min-height:26px;gap:8px}.pm-chk{width:21px;height:21px;font-size:12px}
+  .pm-txt{font-size:13.5px}.pm-txt i{font-size:12.5px}
+}
 
 .addform{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .addform h3{margin:0 0 12px;font-size:16px}
