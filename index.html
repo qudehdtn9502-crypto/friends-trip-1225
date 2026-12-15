@@ -129,9 +129,6 @@ h1{margin:4px 0 8px;font-size:clamp(28px,7vw,40px);line-height:1.15;letter-spaci
 .settle-head b{font-size:23px;letter-spacing:-.01em}
 .settle-people{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
 @media(min-width:640px){.settle-people{grid-template-columns:repeat(4,1fr)}}
-@media(min-width:820px){
-  .pm-list{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:1px;align-items:start}
-}
 .sp{border-radius:11px;padding:9px 12px;display:flex;align-items:baseline;justify-content:space-between;gap:6px}
 .sp b{font-size:14px}.sp span{font-size:14.5px;font-weight:800;white-space:nowrap}
 .sp0{background:var(--green-soft);color:var(--green)} .sp1{background:var(--red-soft);color:var(--red)}
@@ -164,6 +161,9 @@ h1{margin:4px 0 8px;font-size:clamp(28px,7vw,40px);line-height:1.15;letter-spaci
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pm-row.done .pm-txt{text-decoration:line-through;color:var(--sub)}
 .pm-txt i{font-style:normal;font-size:11.5px;font-weight:600;color:var(--sub)}
+@media(min-width:820px){
+  .pm-list{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:1px;align-items:start}
+}
 .pm-empty{font-size:12px;color:var(--sub);font-weight:600;padding:2px 2px 4px;line-height:1.45}
 .pm-unset{margin-top:10px;background:var(--amber-soft);border:1px solid transparent;border-radius:16px;padding:11px}
 .pm-unset .pm-name{background:rgba(185,122,18,.18);color:var(--amber)}
